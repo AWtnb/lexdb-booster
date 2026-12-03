@@ -153,7 +153,7 @@ export const pasteDate: HotkeyActionWithClipboardText = (
 const FREEWORD_ID = "KeywordText";
 
 /**
- * フリーワードの最後の入力済み欄にフォーカスする
+ * フリーワード欄にフォーカスする
  */
 export const focusFreeWord: HotkeyAction = ({ bodyDocument }): boolean => {
   const elem = bodyDocument.getElementById(FREEWORD_ID) as HTMLInputElement;
@@ -199,34 +199,74 @@ const fillFreewords = (doc: Document, words: string[]): boolean => {
   return false;
 };
 
+type CourtRule = {
+  /** 裁判所名のマッチ条件 */
+  matches: (courtName: string) => boolean;
+  /** チェックボックスの添字（CourtCheckBox{index}） */
+  index: number;
+  /** 「すべて選択」の子チェックボックスを持つか */
+  hasSelectAll: boolean;
+};
+
+const COURT_RULES: CourtRule[] = [
+  { matches: (name) => name.startsWith("最高"), index: 0, hasSelectAll: true },
+  {
+    matches: (name) => name.endsWith("高等裁判所"),
+    index: 1,
+    hasSelectAll: true,
+  },
+  {
+    matches: (name) => name.endsWith("地方裁判所"),
+    index: 2,
+    hasSelectAll: true,
+  },
+  {
+    matches: (name) => name.endsWith("家庭裁判所"),
+    index: 3,
+    hasSelectAll: false,
+  },
+  {
+    matches: (name) => name.endsWith("簡易裁判所"),
+    index: 4,
+    hasSelectAll: false,
+  },
+  { matches: (name) => name.startsWith("戦前"), index: 5, hasSelectAll: false },
+  {
+    matches: (name) => name.endsWith("国税不服審判所"),
+    index: 6,
+    hasSelectAll: false,
+  },
+];
+
+const COURT_SELECTOR_ID_PREFIX = "InputCourt_Control_";
+
+/**
+ * 指定 ID のチェックボックスをクリックしてチェック状態にする。
+ * click() を使うことで onclick ハンドラ（表示テキストの更新）も実行される。
+ */
+const checkById = (doc: Document, id: string) => {
+  const element = doc.getElementById(id) as HTMLInputElement | null;
+  if (element === null) return;
+  if (element.checked) return;
+
+  element.click();
+};
+
+/**
+ * 裁判所名に対応するチェックボックスをチェック済みにする。
+ * 「すべて選択」を持つ種別では子を先にクリックし、親の状態を整合させる。
+ */
 const setCourtCheckBox = (doc: Document, courtName: string) => {
-  if (courtName.startsWith("最高")) {
-    (
-      doc.getElementById(
-        "InputCourt_Control_CourtCheckBox0",
-      ) as HTMLInputElement
-    ).checked = true;
-  }
-  if (courtName.endsWith("高等裁判所")) {
-    (
-      doc.getElementById(
-        "InputCourt_Control_CourtCheckBox1",
-      ) as HTMLInputElement
-    ).checked = true;
-  }
-  if (courtName.endsWith("地方裁判所")) {
-    (
-      doc.getElementById(
-        "InputCourt_Control_CourtCheckBox2",
-      ) as HTMLInputElement
-    ).checked = true;
-  }
-  if (courtName.endsWith("家庭裁判所")) {
-    (
-      doc.getElementById(
-        "InputCourt_Control_CourtCheckBox3",
-      ) as HTMLInputElement
-    ).checked = true;
+  for (const rule of COURT_RULES) {
+    if (!rule.matches(courtName)) continue;
+
+    if (rule.hasSelectAll) {
+      checkById(
+        doc,
+        `${COURT_SELECTOR_ID_PREFIX}Court_CheckBoxList${rule.index}_0`,
+      );
+    }
+    checkById(doc, `${COURT_SELECTOR_ID_PREFIX}CourtCheckBox${rule.index}`);
   }
 };
 
