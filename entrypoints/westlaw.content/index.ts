@@ -54,7 +54,7 @@ const WESTLAW_SEARCH_KEY_BINDINGS: KeyBinding[] = [
   { key: "KeyL", action: pasteWljpId },
   { key: "A-Enter", action: pressSubmitButton },
   { key: "A-KeyL", action: pressSubmitButton },
-  { key: "A-KeyC", action: clearInput },
+  { key: "KeyC", action: clearInput },
   { key: "KeyV", action: pasteAndSearch },
 ];
 

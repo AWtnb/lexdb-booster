@@ -12,7 +12,7 @@ const SEARCH_PAGE_KEYBINDINGS: KeyBinding[] = [
   { key: "KeyD", action: pasteDateField },
   { key: "A-KeyL", action: pressCommitButton },
   { key: "A-Enter", action: pressCommitButton },
-  { key: "A-KeyC", action: pressResetButton },
+  { key: "KeyC", action: pressResetButton },
 ];
 const RESULT_PAGE_KEYBINDINGS: KeyBinding[] = [
   { key: "KeyH", action: goSearchHome },

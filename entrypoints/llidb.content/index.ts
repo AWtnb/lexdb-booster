@@ -21,7 +21,7 @@ import { handleSearchResult } from "./result-page";
 const LLIDB_SEARCH_KEY_BINDINGS: KeyBinding[] = [
   { key: "A-KeyL", action: pressSubmitButton },
   { key: "A-Enter", action: pressSubmitButton },
-  { key: "A-KeyC", action: clearInput },
+  { key: "KeyC", action: clearInput },
   { key: "KeyL", action: pasteLliId },
   { key: "KeyN", action: pasteCaseNumber },
   { key: "KeyD", action: pasteDateField },

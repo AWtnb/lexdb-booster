@@ -15,7 +15,7 @@ import { setupDetailPage } from "./detail-page";
 
 const D1LAW_SEARCH_KEY_BINDINGS: KeyBinding[] = [
   { key: "Escape", action: closeAlertMessage },
-  { key: "A-KeyC", action: pressClearButton },
+  { key: "KeyC", action: pressClearButton },
   { key: "A-KeyL", action: pressSubmitButton },
   { key: "A-Enter", action: pressSubmitButton },
   { key: "KeyN", action: pasteCaseNumber },
