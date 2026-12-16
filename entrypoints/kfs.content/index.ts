@@ -21,12 +21,17 @@ const RESULT_PAGE_KEYBINDINGS: KeyBinding[] = [
 export default defineContentScript({
   matches: [
     "https://www.kfs.go.jp/cgi-bin/sysrch/prj/web",
+    "https://www.kfs.go.jp/cgi-bin/sysrch/prj/web/index.php",
     "https://www.kfs.go.jp/cgi-bin/sysrch/prj/web/pub/editCriteriaByKeyword",
     "https://www.kfs.go.jp/cgi-bin/sysrch/prj/web/pub/listSaiketsuyoushi*",
   ],
   main: () => {
     const url = document.location.href;
-    if (url.endsWith("web")) {
+    if (
+      url.endsWith("web") ||
+      url.endsWith("web/") ||
+      url.endsWith("web/index.php")
+    ) {
       const el = document.querySelector(
         "#keywordBt a",
       ) as HTMLAnchorElement | null;
@@ -36,6 +41,12 @@ export default defineContentScript({
       return;
     }
     if (url.endsWith("editCriteriaByKeyword")) {
+      const el = document.getElementById(
+        "txtKeyword",
+      ) as HTMLInputElement | null;
+      if (el) {
+        el.focus();
+      }
       syncDateInput();
       setupHotkeys(SEARCH_PAGE_KEYBINDINGS);
       return;
