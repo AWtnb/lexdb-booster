@@ -2,7 +2,10 @@ import { buildKeyString, isEventOnInputableElem } from "@/lib/keystring";
 import { getSyoshiAnchors, openTopResult } from "../actions/result-page";
 import { getActiveBindings, toggleHelpOverlay } from "../help";
 import { isDetailPage, isSearchResultPage } from "../page";
-import { applyDetailPageStyles, applySearchResultPageStyles } from "../styles";
+import {
+  applyDetailPageStyles,
+  observeSearchResultPageStyles,
+} from "../styles";
 import type { FrameWindow } from "../types";
 import { handleHotkey } from "./hotkey-handler";
 
@@ -76,7 +79,7 @@ const setupHotkeys = (): void => {
     }
 
     if (isSearchResultPage(url) && url.search.indexOf("debug") === -1) {
-      applySearchResultPageStyles(bodyDocument);
+      observeSearchResultPageStyles(bodyDocument);
     }
 
     bodyDocument.onkeyup = async (keyEvent) => {
