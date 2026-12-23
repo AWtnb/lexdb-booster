@@ -133,17 +133,31 @@ const setupHotkeys = (): void => {
 };
 
 /**
+ * bodyフレームのload完了ごとにホットキー設定を再試行する
+ */
+const watchBodyFrameLoad = (): void => {
+  const frames = document.getElementsByTagName("frame");
+  const bodyFrame = frames[1];
+  if (!bodyFrame) return;
+
+  bodyFrame.addEventListener("load", () => {
+    setupHotkeys();
+  });
+};
+
+/**
  * スクリプト初期化とリトライ処理
  * フレームの読み込みタイミングによって初回のsetupHotkeysが
  * 失敗することがあるため、一定間隔でリトライする
  */
 export const initializeScript = (): void => {
   setupHotkeys();
+  watchBodyFrameLoad();
 
   let retryCount = 0;
   const retryInterval = setInterval(() => {
     retryCount++;
-    if (retryCount >= MAX_RETRIES) {
+    if (MAX_RETRIES <= retryCount) {
       clearInterval(retryInterval);
       return;
     }
