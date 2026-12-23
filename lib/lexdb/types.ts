@@ -41,6 +41,7 @@ export type ActionId =
   | "pasteDate"
   | "pasteLexId"
   | "focusFreeWord"
+  | "focusFreeWordFilter"
   | "pasteAndSearch"
   | "copyCaseNumber"
   | "copyReference"

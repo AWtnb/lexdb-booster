@@ -1,11 +1,9 @@
 import { buildKeyString, isEventOnInputableElem } from "@/lib/keystring";
 import { getSyoshiAnchors, openTopResult } from "../actions/result-page";
+import { runWhenReady } from "../dom-ready";
 import { getActiveBindings, toggleHelpOverlay } from "../help";
 import { isDetailPage, isSearchResultPage } from "../page";
-import {
-  applyDetailPageStyles,
-  observeSearchResultPageStyles,
-} from "../styles";
+import { applyDetailPageStyles, applySearchResultPageStyles } from "../styles";
 import type { FrameWindow } from "../types";
 import { handleHotkey } from "./hotkey-handler";
 
@@ -79,7 +77,11 @@ const setupHotkeys = (): void => {
     }
 
     if (isSearchResultPage(url) && url.search.indexOf("debug") === -1) {
-      observeSearchResultPageStyles(bodyDocument);
+      runWhenReady(
+        bodyDocument,
+        () => 0 < bodyDocument.querySelectorAll(".event-meta-label").length,
+        () => applySearchResultPageStyles(bodyDocument),
+      );
     }
 
     bodyDocument.onkeyup = async (keyEvent) => {
@@ -105,18 +107,22 @@ const setupHotkeys = (): void => {
     };
 
     if (isSearchResultPage(url)) {
-      const anchors = getSyoshiAnchors(bodyDocument);
-      if (anchors.length === 1) {
-        openTopResult({
-          url,
-          keyEvent: null as unknown as KeyboardEvent,
-          isInputableElem: false,
-          headWindow,
-          headDocument,
-          bodyWindow,
-          bodyDocument,
-        });
-      }
+      runWhenReady(
+        bodyDocument,
+        () => 0 < getSyoshiAnchors(bodyDocument).length,
+        () => {
+          if (getSyoshiAnchors(bodyDocument).length !== 1) return;
+          openTopResult({
+            url,
+            keyEvent: null as unknown as KeyboardEvent,
+            isInputableElem: false,
+            headWindow,
+            headDocument,
+            bodyWindow,
+            bodyDocument,
+          });
+        },
+      );
     }
 
     bodyWindow._hotkeyInitialized = true;

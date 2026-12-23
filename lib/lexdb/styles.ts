@@ -186,21 +186,3 @@ export const applyDetailPageStyles = (doc: Document): void => {
     });
   });
 };
-
-/** 監視を打ち切るまでの最大待機時間（ms） */
-const OBSERVE_TIMEOUT_MS = 5000;
-
-/**
- * 検索結果ページのスタイルを適用する。
- * 動的描画に備え、DOMが変化するたびに再適用し、一定時間後に監視を終了する。
- */
-export const observeSearchResultPageStyles = (doc: Document): void => {
-  applySearchResultPageStyles(doc);
-
-  const observer = new MutationObserver(() => {
-    applySearchResultPageStyles(doc);
-  });
-  observer.observe(doc.body, { childList: true, subtree: true });
-
-  setTimeout(() => observer.disconnect(), OBSERVE_TIMEOUT_MS);
-};

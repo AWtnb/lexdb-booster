@@ -6,6 +6,22 @@ import type {
 } from "../types";
 import type { ActionEntry } from "./registry";
 
+/**
+ * フリーワード欄にフォーカスする
+ */
+export const focusFreeWordFilter: HotkeyAction = ({
+  bodyDocument,
+}): boolean => {
+  const elem = bodyDocument.getElementById(
+    "PanelTextbox",
+  ) as HTMLTextAreaElement;
+  if (elem) {
+    elem.focus();
+    return true;
+  }
+  return false;
+};
+
 export const getSyoshiAnchors = (doc: Document): Element[] =>
   Array.from(doc.querySelectorAll("tr > td a.link-syoshi"));
 

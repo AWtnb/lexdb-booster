@@ -8,7 +8,11 @@ import {
   gotoSearchResults,
   gotoZenbun,
 } from "./detail-page";
-import { openResultEntries, openTopResult } from "./result-page";
+import {
+  focusFreeWordFilter,
+  openResultEntries,
+  openTopResult,
+} from "./result-page";
 import {
   clearAllInputBox,
   focusFreeWord,
@@ -108,6 +112,12 @@ export const ACTION_REGISTRY: Record<ActionId, ActionEntry> = {
     scope: "search",
     needsClipboard: false,
     run: (ctx) => focusFreeWord(ctx),
+  },
+  focusFreeWordFilter: {
+    label: "絞り込みのフリーワード欄にフォーカス",
+    scope: "searchResult",
+    needsClipboard: false,
+    run: (ctx) => focusFreeWordFilter(ctx),
   },
   pasteAndSearch: {
     label: "判例文字列を貼り付けて検索",
