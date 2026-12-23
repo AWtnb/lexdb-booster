@@ -1,9 +1,5 @@
 import { copyString } from "@/lib/copy";
-import {
-  deriveLeadingCourtName,
-  expandCourtAbbrev,
-  formatCourtName,
-} from "@/lib/court";
+import { deriveLeadingCourtName, expandCourtAbbrev } from "@/lib/court";
 import {
   matchTimestamp,
   parseCaseNumber,
@@ -296,18 +292,17 @@ export const pasteDateField = (clipboardText: string): boolean =>
   fillDateFields(clipboardText) !== null;
 
 /**
- *  「任意語」欄のANDを埋めていく
+ *  裁判所欄を埋める
  * */
-const fillFreewords = (freewords: string[]): boolean => {
-  const ids = ["0-0", "1-0", "2-0", "3-0", "4-0", "5-0"];
-  ids.forEach((elemId, i) => {
-    const elem = document.getElementById(elemId) as HTMLInputElement;
-    elem.value = freewords[i] ?? "";
-  });
-  return ids.some((elemId) => {
-    const elem = document.getElementById(elemId) as HTMLInputElement;
-    return elem.value;
-  });
+const fillCourtName = (name: string): boolean => {
+  if (!name) return false;
+  const elems = document.getElementsByName(
+    "C1",
+  ) as NodeListOf<HTMLInputElement>;
+  const elem = elems[0];
+  if (!elem) return false;
+  elem.value = name;
+  return true;
 };
 
 /**
@@ -320,15 +315,9 @@ const pastePrecedent = (s: string): boolean => {
   }
   const caseNumberFillResult = fillCaseNumber(s);
   const filledTimestamp = fillDateFields(s);
-
-  const freewords = [];
-
   const courtName = deriveLeadingCourtName(s);
-  if (courtName) freewords.push(formatCourtName(courtName));
-
-  const freewordFillResult = fillFreewords(freewords);
-
-  return caseNumberFillResult || filledTimestamp !== null || freewordFillResult;
+  const courtFillResult = fillCourtName(courtName);
+  return caseNumberFillResult || filledTimestamp !== null || courtFillResult;
 };
 
 /**
@@ -351,12 +340,9 @@ const pasteSmoothCsv = (s: string): boolean => {
     return true;
   }
 
-  const freewords = [];
   const courtExpanded = expandCourtAbbrev(court);
-  if (courtExpanded) freewords.push(formatCourtName(courtExpanded));
-
-  const freewordFillResult = fillFreewords(freewords);
-  return dateFillResult || freewordFillResult;
+  const courtFillResult = fillCourtName(courtExpanded);
+  return dateFillResult || courtFillResult;
 };
 
 /**

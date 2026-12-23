@@ -169,7 +169,6 @@ export const parseCaseNumber = (
   num: number;
 } | null => {
   const m = getCaseNumberMatch(sanitizeString(str));
-  console.log(sanitizeString(str));
   if (!m) return null;
   const { label, year, sign, num } = m.groups!;
   if (!label || !year || !sign || !num) return null;
